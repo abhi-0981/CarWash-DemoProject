@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>All Cars | CarHub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-sm px-6 py-3 flex justify-between items-center sticky top-0 z-10">
+    <h1 class="text-xl font-semibold text-indigo-600">CarHub</h1>
+
+    <ul class="flex space-x-6 text-sm">
+      <li><a href="/home" class="text-indigo-600 font-medium">Home</a></li>
+      <li><a href="/Addlisting" class="hover:text-indigo-600 font-medium">Add Listing</a></li>
+      <li><a href="/AllListing" class="text-indigo-600 font-semibold">Show All Cars</a></li>
+      <li><a href="/logout" class="hover:text-red-500 font-medium">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="text-center mt-8 mb-6">
+    <h2 class="text-3xl font-bold text-gray-800">Available Car Listings</h2>
+    <p class="text-gray-500 text-sm mt-1">Browse all the cars added to CarHub</p>
+  </div>
+
+  <!-- Car Cards Grid -->
+  <div class="max-w-7xl mx-auto px-6 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <% cars.forEach(car => { %>
+      <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow duration-200 overflow-hidden">
+        <img src="<%= car.image %>" alt="<%= car.name %>" class="w-full h-48 object-cover">
+
+        <div class="p-5">
+          <h3 class="text-xl font-semibold text-gray-800 mb-1"><%= car.name %></h3>
+          <p class="text-sm text-gray-500 mb-2">Color: <span class="font-medium text-gray-700"><%= car.color %></span></p>
+          <p class="text-sm text-gray-500 mb-3">Price: 
+            <span class="font-semibold text-indigo-600">₹<%= car.price %></span>
+          </p>
+          <p class="text-gray-600 text-sm leading-relaxed line-clamp-3">
+            <%= car.description %>
+          </p>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+</body>
+</html>
